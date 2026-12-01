@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#EAF3F9">
+<title>A Little Letter for Kristine ♡</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌹</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --powder:#C7DFF2; --mist:#EAF3F9; --dusty:#E8B9C9; --blush:#F4DDE4;
+  --ivory:#FFFDF9; --paper:#FFFFFF; --navy:#344B63; --rosebrown:#80616B;
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:"Lora",Georgia,"Times New Roman",serif;
+  --ui:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --script:"Allura","Snell Roundhand","Brush Script MT",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--ui);color:var(--navy);background:var(--mist);overflow-x:hidden;min-height:100vh;min-height:100dvh}
+body::before{content:"";position:fixed;inset:0;z-index:-2;
+  background:radial-gradient(120% 70% at 0% 0%,var(--powder) 0%,transparent 60%),
+             radial-gradient(110% 70% at 100% 100%,var(--blush) 0%,transparent 60%),var(--mist)}
+.defs{position:absolute;width:0;height:0;overflow:hidden}
+.petals{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.petals i{position:absolute;top:-24px;width:11px;height:14px;background:var(--dusty);opacity:0;
+  border-radius:70% 30% 70% 30%;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.55}
+  50%{transform:translate(28px,55vh) rotate(160deg)}90%{opacity:.35}100%{transform:translate(-18px,110vh) rotate(320deg);opacity:0}}
+
+.stage{min-height:100vh;min-height:100dvh;display:flex;justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 28px) 18px calc(env(safe-area-inset-bottom) + 36px)}
+.view{width:100%;transition:opacity .8s ease,transform .8s ease}
+.view[hidden]{display:none}
+.view.out{opacity:0;transform:translateY(-10px)}
+.view.pre{opacity:0;transform:translateY(16px)}
+#inbox{max-width:480px;align-self:center}
+#letterView{max-width:640px}
+
+/* inbox */
+.head{text-align:center;margin-bottom:6px}
+.spray{display:block;margin:0 auto;width:min(300px,78%);height:auto}
+.head h1{font-family:var(--display);font-weight:500;font-size:clamp(1.9rem,8vw,2.5rem);line-height:1.1;margin-top:6px}
+.card{position:relative;margin-top:22px;background:var(--ivory);border:1px solid rgba(128,97,107,.16);
+  border-radius:18px;padding:22px 20px 22px;
+  box-shadow:0 1px 0 #fff inset,0 2px 4px rgba(52,75,99,.06),0 22px 38px -22px rgba(52,75,99,.45)}
+.meta{display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:500;color:var(--rosebrown);
+  padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid rgba(128,97,107,.14)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dusty);box-shadow:0 0 0 3px var(--blush)}
+.sender{font-size:.9rem;font-weight:600}
+.subject{font-family:var(--display);font-weight:600;font-size:1.65rem;line-height:1.15;margin:4px 0 6px}
+.preview{font-size:.92rem;color:var(--rosebrown);line-height:1.5}
+
+.env-wrap{position:relative;display:flex;justify-content:center;margin:34px 0 26px}
+.env{position:relative;width:min(230px,70%);aspect-ratio:230/156;perspective:900px}
+.env>*{position:absolute}
+.env-back{inset:0;border-radius:6px;background:#b7d3ea;box-shadow:0 14px 22px -12px rgba(52,75,99,.5)}
+.env-paper{left:7%;right:7%;top:8%;height:80%;background:var(--ivory);border:1px solid rgba(128,97,107,.12);
+  border-radius:3px;transition:transform 1s cubic-bezier(.3,.7,.2,1) .55s;
+  background-image:repeating-linear-gradient(transparent 0 11px,rgba(199,223,242,.55) 11px 12px);background-size:100% 100%;background-clip:padding-box}
+.env-front{inset:0;border-radius:6px;overflow:hidden;
+  background:linear-gradient(to top right,var(--powder) 0 49.6%,transparent 50%) left bottom/50.5% 66% no-repeat,
+             linear-gradient(to top left,var(--powder) 0 49.6%,transparent 50%) right bottom/50.5% 66% no-repeat,
+             linear-gradient(to top,#d7e8f6,#cfe3f4) bottom/100% 40% no-repeat}
+.env-flap{left:0;right:0;top:0;height:60%;transform-origin:top;z-index:3;transition:transform .8s ease;
+  background:linear-gradient(#efc6d4,var(--dusty));clip-path:polygon(0 0,100% 0,50% 100%);
+  backface-visibility:visible}
+.env-seal{left:50%;top:53%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;z-index:4;
+  background:radial-gradient(circle at 35% 30%,#d98fa8,#b9657f 75%);color:#f9e4ec;font-size:18px;line-height:38px;text-align:center;
+  box-shadow:0 3px 6px rgba(80,40,55,.35),inset 0 0 0 2px rgba(255,255,255,.15);transition:opacity .3s}
+.env.open .env-flap{transform:rotateX(180deg);z-index:0}
+.env.open .env-seal{animation:sealBreak .6s ease forwards}
+.env.open .env-paper{transform:translateY(-38%)}
+.rose-a,.rose-b{position:absolute;bottom:-14px;width:58px;height:58px;z-index:5;filter:drop-shadow(0 4px 5px rgba(52,75,99,.25))}
+.rose-a{left:calc(50% - min(115px,35%) - 22px)} .rose-b{right:calc(50% - min(115px,35%) - 22px);width:44px;height:44px;bottom:-8px}
+
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:14px;cursor:pointer;color:#fff;
+  font:500 1rem var(--ui);letter-spacing:.01em;background:var(--navy);
+  box-shadow:0 10px 20px -10px rgba(52,75,99,.8);transition:transform .2s,box-shadow .2s,background .2s;-webkit-tap-highlight-color:transparent}
+.btn:hover{background:#3d5874;transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn:focus-visible{outline:3px solid var(--dusty);outline-offset:3px}
+.btn:disabled{cursor:default;opacity:.85}
+
+/* letter */
+.sheet{position:relative;margin:4px 0 0;background:var(--ivory);border:1px solid rgba(128,97,107,.14);border-radius:6px;
+  padding:clamp(22px,6vw,56px) clamp(22px,6.5vw,64px) clamp(28px,6vw,48px);
+  box-shadow:0 2px 3px rgba(52,75,99,.06),0 30px 50px -28px rgba(52,75,99,.5)}
+.sheet::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .4 0 0 0 0 .4 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sheet::after{content:"";position:absolute;inset:9px;border:1px solid rgba(232,185,201,.55);border-radius:3px;pointer-events:none}
+.sheet>*{position:relative;z-index:1}
+.sheet .spray{width:min(210px,62%);margin:0 0 6px auto}
+.sheet p{font-family:var(--body);font-size:clamp(1rem,4.3vw,1.08rem);line-height:1.85;margin-bottom:1.2em;color:var(--navy);max-width:62ch}
+.sheet .hi{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(1.6rem,7vw,2rem);line-height:1.25;margin:.4em 0 .7em}
+.sheet .em{font-style:italic;font-size:clamp(1.05rem,4.5vw,1.15rem);color:var(--rosebrown);margin-top:1.5em}
+.rule{display:flex;align-items:center;gap:12px;margin:1.6em 0;color:var(--dusty);font-size:.8rem}
+.rule::before,.rule::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--dusty),transparent)}
+.sheet .with{margin:1.8em 0 0;color:var(--rosebrown)}
+.sheet .yours{font-family:var(--script);font-size:clamp(2.2rem,10vw,2.8rem);line-height:1.1;margin:.1em 0 0;color:var(--navy)}
+
+.closing{text-align:center;padding:30px 0 8px}
+.closing .spray{width:min(240px,66%)}
+.heart{display:inline-block;color:#c9778f;font-size:1.7rem;margin:6px 0 4px;animation:beat 2s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}14%{transform:scale(1.18)}28%{transform:scale(1)}42%{transform:scale(1.1)}}
+.made{font-size:.85rem;color:var(--rosebrown)}
+.sig{font-family:var(--script);font-size:1.9rem;color:var(--navy);margin-top:4px}
+
+@media (min-width:900px){
+  .stage{padding-top:64px;padding-bottom:72px}
+  #inbox{max-width:520px}
+  .spray{width:340px}.sheet .spray{width:240px}.closing .spray{width:300px}
+  .card{padding:28px 28px 26px}
+}
+/* interaction layer */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.head{animation:rise .9s ease both}.card{animation:rise 1s ease .25s both}
+.env{cursor:pointer;transition:transform .35s ease;-webkit-tap-highlight-color:transparent}
+.env:hover{transform:translateY(-3px)}
+.env:focus-visible{outline:3px solid var(--dusty);outline-offset:10px;border-radius:8px}
+.env.open{pointer-events:none;transform:none}
+.env-seal{animation:seal 3.2s ease-in-out infinite}
+@keyframes seal{50%{transform:scale(1.07)}}
+@keyframes sealBreak{0%{transform:scale(1)}35%{transform:scale(1.2) rotate(-8deg)}100%{transform:scale(.5) rotate(12deg);opacity:0}}
+.sheet{border-radius:5px 3px 6px 4px;transform-origin:50% 0}
+.sheet.unfold{animation:unfold 1.3s cubic-bezier(.2,.7,.2,1) backwards}
+@keyframes unfold{0%{transform:perspective(1400px) rotateX(-78deg);opacity:0}55%{opacity:1}100%{transform:perspective(1400px) rotateX(0)}}
+.sheet>.crease{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(to bottom,transparent calc(33.33% - 2px),rgba(52,75,99,.05) calc(33.33% - 1px),rgba(255,255,255,.7) 33.33%,transparent calc(33.33% + 2px),transparent calc(66.66% - 2px),rgba(52,75,99,.05) calc(66.66% - 1px),rgba(255,255,255,.7) 66.66%,transparent calc(66.66% + 2px))}
+.sheet>.corner{position:absolute;width:30px;height:30px;color:var(--dusty);pointer-events:none}
+.corner.tl{top:12px;left:12px}.corner.bl{bottom:12px;left:12px;transform:scaleY(-1)}.corner.br{bottom:12px;right:12px;transform:rotate(180deg)}
+.sheet .spray.bloom{transform-origin:50% 100%;animation:bloom 1.4s ease .5s backwards}
+@keyframes bloom{from{opacity:0;transform:translateY(8px) scale(.88)}}
+.js .rv{opacity:0;transform:translateY(8px);transition:opacity .9s ease,transform .9s ease}
+.js .rv.in{opacity:1;transform:none}
+.js .closing .spray.rv{transform:translateY(10px) scale(.92)}
+.js .closing .spray.rv.in{transform:none}
+.progress{position:fixed;left:0;right:0;top:0;height:2px;z-index:5;background:rgba(232,185,201,.22);pointer-events:none}
+.progress[hidden]{display:none}
+.progress i{display:block;height:100%;background:#d58aa4;transform-origin:left;transform:scaleX(0)}
+@media (min-width:900px){#letterView{max-width:680px}.sheet p{font-size:1.12rem}.sheet{padding-left:72px;padding-right:72px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01s!important;scroll-behavior:auto!important}
+  .js .rv,.js .closing .spray.rv{opacity:1;transform:none}.petals{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="pa" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#F4DDE4"/><stop offset=".7" stop-color="#E8B9C9"/><stop offset="1" stop-color="#D79BB3"/></radialGradient>
+    <radialGradient id="pb" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#F9E8EE"/><stop offset="1" stop-color="#E3A9BF"/></radialGradient>
+    <radialGradient id="pc" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#D98FA8"/><stop offset="1" stop-color="#C77B96"/></radialGradient>
+    <symbol id="rose" viewBox="0 0 100 100">
+      <g fill="url(#pa)" stroke="#B9758F" stroke-opacity=".45" stroke-width=".7">
+        <ellipse cx="50" cy="27" rx="23" ry="24"/><ellipse cx="50" cy="27" rx="23" ry="24" transform="rotate(72 50 50)"/>
+        <ellipse cx="50" cy="27" rx="23" ry="24" transform="rotate(144 50 50)"/><ellipse cx="50" cy="27" rx="23" ry="24" transform="rotate(216 50 50)"/>
+        <ellipse cx="50" cy="27" rx="23" ry="24" transform="rotate(288 50 50)"/>
+      </g>
+      <circle cx="50" cy="50" r="32" fill="#A8607A" opacity=".10"/>
+      <g fill="url(#pb)" stroke="#B9758F" stroke-opacity=".4" stroke-width=".7">
+        <ellipse cx="50" cy="35" rx="16" ry="17" transform="rotate(36 50 50)"/><ellipse cx="50" cy="35" rx="16" ry="17" transform="rotate(108 50 50)"/>
+        <ellipse cx="50" cy="35" rx="16" ry="17" transform="rotate(180 50 50)"/><ellipse cx="50" cy="35" rx="16" ry="17" transform="rotate(252 50 50)"/>
+        <ellipse cx="50" cy="35" rx="16" ry="17" transform="rotate(324 50 50)"/>
+      </g>
+      <circle cx="50" cy="50" r="15" fill="url(#pc)"/>
+      <g fill="none" stroke="#A8607A" stroke-width="1.3" stroke-linecap="round" opacity=".7">
+        <path d="M50 50m-4 0a4 4 0 1 1 4 4a7 7 0 1 1-7-7a10 10 0 0 1 10-3"/><path d="M40 44q4-9 15-8M60 56q-4 8-14 7"/>
+      </g>
+      <ellipse cx="40" cy="22" rx="8" ry="3.5" fill="#fff" opacity=".35" transform="rotate(-30 40 22)"/>
+    </symbol>
+    <g id="leaf"><path d="M0 0C10-13 30-13 44 0 30 13 10 13 0 0Z" fill="#9DB6A7"/><path d="M2 0H40" stroke="#7E9C8B" stroke-width=".9"/></g>
+    <symbol id="spray" viewBox="0 0 320 112">
+      <g fill="none" stroke="#8BA796" stroke-width="2.2" stroke-linecap="round"><path d="M160 90V112"/><path d="M83 92Q105 108 160 112"/><path d="M237 92Q215 108 160 112"/></g>
+      <use href="#leaf" transform="translate(150 66) rotate(200)"/><use href="#leaf" transform="translate(170 66) rotate(-20)"/>
+      <use href="#leaf" transform="translate(110 72) rotate(165)"/><use href="#leaf" transform="translate(210 72) rotate(15)"/>
+      <use href="#leaf" transform="translate(60 80) rotate(190)"/><use href="#leaf" transform="translate(260 80) rotate(-10)"/>
+      <use href="#leaf" transform="translate(160 78) rotate(100)"/>
+      <circle cx="30" cy="70" r="3.2" fill="#E8B9C9"/><circle cx="22" cy="64" r="2.2" fill="#F4DDE4"/>
+      <circle cx="290" cy="70" r="3.2" fill="#E8B9C9"/><circle cx="298" cy="64" r="2.2" fill="#F4DDE4"/>
+      <use href="#rose" x="58" y="44" width="50" height="50"/><use href="#rose" x="212" y="44" width="50" height="50"/>
+      <use href="#rose" x="123" y="18" width="74" height="74"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="petals" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true" hidden><i></i></div>
+
+<main class="stage">
+
+  <section class="view" id="inbox">
+    <header class="head">
+      <svg class="spray" viewBox="0 0 320 112" aria-hidden="true"><use href="#spray"/></svg>
+      <h1>A Little Letter for Kristine ♡</h1>
+    </header>
+    <div class="card">
+      <div class="meta"><span class="dot" aria-hidden="true"></span>1 New Message</div>
+      <div class="sender">Your favorite person ♡</div>
+      <div class="subject">I'm so sorry, love.</div>
+      <div class="preview">There's something I really want you to read...</div>
+      <div class="env-wrap">
+        <div class="env" id="env" role="button" tabindex="0" aria-label="Open your letter">
+          <div class="env-back"></div><div class="env-paper"></div><div class="env-front"></div>
+          <div class="env-flap"></div><div class="env-seal" aria-hidden="true">♥</div>
+        </div>
+        <svg class="rose-a" aria-hidden="true" viewBox="0 0 100 100"><use href="#rose"/></svg>
+        <svg class="rose-b" aria-hidden="true" viewBox="0 0 100 100"><use href="#rose"/></svg>
+      </div>
+      <button class="btn" id="openBtn" type="button">Open your letter ♡</button>
+    </div>
+  </section>
+
+  <section class="view" id="letterView" hidden>
+    <article class="sheet" id="sheet" aria-label="A letter for Kristine">
+      <div class="crease" aria-hidden="true"></div>
+      <svg class="corner tl" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 28C2 12 12 2 28 2M2 20C2 10 10 2 20 2" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><circle cx="5" cy="5" r="1.6" fill="currentColor"/></svg>
+      <svg class="corner bl" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 28C2 12 12 2 28 2M2 20C2 10 10 2 20 2" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><circle cx="5" cy="5" r="1.6" fill="currentColor"/></svg>
+      <svg class="corner br" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 28C2 12 12 2 28 2M2 20C2 10 10 2 20 2" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/><circle cx="5" cy="5" r="1.6" fill="currentColor"/></svg>
+      <svg class="spray bloom" viewBox="0 0 320 112" aria-hidden="true"><use href="#spray"/></svg>
+      <p class="hi">Hi, my love, Kristine. ♡</p>
+      <p>I'm really, really sorry for saying those hurtful words to you. I know they might have hurt you more than I intended, and I wish I could take them back. I hope that even if things don't feel okay right now, maybe tomorrow, or whenever you're ready, your heart will feel a little lighter.</p>
+      <p>I want you to know that hurting you was never my intention. I didn't mean those words, and I wish I had been more careful before letting them come out. But I also know that saying I didn't mean them doesn't take away the fact that they hurt you, and I'm truly sorry for that.</p>
+      <div class="rule" aria-hidden="true">♡</div>
+      <p>I promise I'll work on becoming a better man, not just for you, but for us. You deserve the best version of me, someone who knows how to understand you, listen to you, and be more careful with your feelings. I know I still have a lot to learn, but I'm willing to grow, change, and do better.</p>
+      <p>I'm so grateful that I have you, love. And I never want you to question how much you mean to me just because of a moment when I failed to express myself properly.</p>
+      <p class="em">I'm sorry, my love. More than I can put into words. ♡</p>
+    </article>
+    <footer class="closing">
+      <svg class="spray" viewBox="0 0 320 112" aria-hidden="true"><use href="#spray"/></svg>
+      <div class="heart" aria-hidden="true">♥</div>
+      <p class="made">Made for you love, Kristine.</p>
+      <p class="sig">Your love ♡</p>
+    </footer>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement, reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $=function(id){return document.getElementById(id)};
+  var inbox=$('inbox'), view=$('letterView'), sheet=$('sheet'), env=$('env'), btn=$('openBtn'),
+      prog=$('progress'), bar=prog.firstElementChild, opened=false, ticking=false;
+
+  // a few petals, occasionally
+  var pet=document.querySelector('.petals');
+  if(!reduce){for(var i=0;i<6;i++){var p=document.createElement('i');
+    p.style.left=(8+i*16)+'%';p.style.animationDuration=(22+i*3)+'s';p.style.animationDelay=(i*5)+'s';
+    p.style.transform='scale('+(0.8+(i%3)*0.25)+')';pet.appendChild(p);}}
+
+  // reading progress (transform only, no layout work)
+  function upd(){var max=root.scrollHeight-window.innerHeight;
+    bar.style.transform='scaleX('+(max>0?Math.min(1,Math.max(0,window.scrollY/max)):0)+')';ticking=false;}
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(upd);}},{passive:true});
+  window.addEventListener('resize',upd);
+
+  // paragraphs fade in once, then stay
+  var items=[];
+  function prepare(){
+    items=[].slice.call(document.querySelectorAll('#sheet p,#sheet .rule,.closing>*'));
+    items.forEach(function(e){e.classList.add('rv')});
+    [].forEach.call(document.querySelectorAll('.closing>*'),function(e,i){e.style.transitionDelay=(i*.22)+'s'});
+    root.classList.add('js');
+  }
+  function observe(){
+    if(reduce||!('IntersectionObserver' in window)){items.forEach(function(e){e.classList.add('in')});return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    items.forEach(function(e){io.observe(e)});
+  }
+
+  function show(){
+    inbox.hidden=true; view.hidden=false; view.classList.add('pre');
+    window.scrollTo(0,0); void view.offsetWidth; view.classList.remove('pre');
+    prepare(); sheet.classList.add('unfold'); prog.hidden=false; upd();
+    sheet.setAttribute('tabindex','-1'); sheet.style.outline='none'; sheet.focus({preventScroll:true});
+    setTimeout(observe,reduce?0:550);
+  }
+
+  function open(){
+    if(opened)return; opened=true;
+    btn.disabled=true; env.setAttribute('aria-disabled','true'); env.classList.add('open');
+    setTimeout(function(){inbox.classList.add('out');setTimeout(show,reduce?0:750);},reduce?0:1800);
+  }
+  btn.addEventListener('click',open);
+  env.addEventListener('click',open);
+  env.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+})();
+</script>
+</body>
+</html>
